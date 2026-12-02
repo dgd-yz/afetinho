@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Gift, History, Lock, NotebookPen, PenLine, Bandage, Sofa } from "lucide-react";
+import { Check, Gift, History, Lock, Minus, NotebookPen, PenLine, Bandage, Sofa } from "lucide-react";
 import type { TrailDay } from "@/lib/game";
 import { ddmm, weekdayName, weekdayShort } from "@/lib/time";
 import { Mascot, type MascotMood } from "./mascot";
@@ -17,9 +17,15 @@ const LABEL: Record<TrailDay["state"], string> = {
   "bonus-done": "cartinha bônus escrita",
 };
 
+/** Dia em aberto que não dá mais para escrever (ex.: depois da revelação). */
+function isClosed(d: TrailDay) {
+  return !d.canWrite && (d.state === "open" || d.state === "today");
+}
+
 function nodeStyle(d: TrailDay) {
   const small = !d.required;
   const size = small ? "h-14 w-14" : "h-[72px] w-[72px]";
+  if (isClosed(d)) return `${size} bg-[#f1e8dc] text-[#9a8b7e]`;
   switch (d.state) {
     case "done":
     case "paper":
@@ -42,6 +48,7 @@ function nodeStyle(d: TrailDay) {
 function Icon({ d }: { d: TrailDay }) {
   const s = d.required ? 32 : 24;
   const p = { size: s, strokeWidth: 3, "aria-hidden": true } as const;
+  if (isClosed(d)) return <Minus {...p} />;
   switch (d.state) {
     case "done":
     case "bonus-done":
@@ -66,7 +73,7 @@ export function Trail({ days, mood, revealed }: { days: TrailDay[]; mood: Mascot
     <ol className="relative flex flex-col items-center gap-5 py-4" aria-label="Trilha do Afeto: seus dias de cartinha">
       {days.map((d, i) => {
         const x = OFFSETS[i % OFFSETS.length];
-        const label = `${weekdayName(d.day)}, ${ddmm(d.day)}: ${LABEL[d.state]}`;
+        const label = `${weekdayName(d.day)}, ${ddmm(d.day)}: ${isClosed(d) ? "sem cartinha" : LABEL[d.state]}`;
         const inner = (
           <span className={`flex items-center justify-center rounded-full transition-transform ${nodeStyle(d)} ${d.canWrite ? "active:scale-95" : ""}`}>
             <Icon d={d} />
@@ -92,7 +99,7 @@ export function Trail({ days, mood, revealed }: { days: TrailDay[]; mood: Mascot
             )}
             <span className={`mt-1 text-[12px] font-bold ${d.isToday ? "text-coral-esc" : "text-ameixa-2"}`} aria-hidden="true">
               {d.isToday ? "hoje" : `${weekdayShort(d.day)} ${ddmm(d.day)}`}
-              {d.state === "open" && <span className="block text-center text-coral-esc">recuperar</span>}
+              {d.state === "open" && d.canWrite && <span className="block text-center text-coral-esc">recuperar</span>}
             </span>
             </div>
           </li>

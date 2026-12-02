@@ -179,6 +179,17 @@ export function firstName(name: string): string {
 export type ParsedStudent = { name: string; cpf: string };
 
 /** Aceita linhas "NOME;CPF", "NOME, CPF", "NOME<tab>CPF" ou "NOME 000.000.000-00" (copiado do PDF). */
+/** Confere os dígitos verificadores do CPF (pega erro de digitação na lista). */
+export function isValidCpf(digits: string): boolean {
+  if (!/^\d{11}$/.test(digits) || /^(\d)\1{10}$/.test(digits)) return false;
+  const d = digits.split("").map(Number);
+  for (const n of [9, 10]) {
+    const sum = d.slice(0, n).reduce((acc, v, i) => acc + v * (n + 1 - i), 0);
+    if (((sum * 10) % 11) % 10 !== d[n]) return false;
+  }
+  return true;
+}
+
 export function parseStudentList(text: string): { ok: ParsedStudent[]; errors: string[] } {
   const ok: ParsedStudent[] = [];
   const errors: string[] = [];
@@ -194,6 +205,10 @@ export function parseStudentList(text: string): { ok: ParsedStudent[]; errors: s
     const name = line.slice(0, m.index).replace(/[;,\t]+\s*$/, "").trim();
     if (!name || cpf.length !== 11) {
       errors.push(line);
+      continue;
+    }
+    if (!isValidCpf(cpf)) {
+      errors.push(`${name} (CPF com número errado — confira)`);
       continue;
     }
     ok.push({ name: prettyName(name), cpf });

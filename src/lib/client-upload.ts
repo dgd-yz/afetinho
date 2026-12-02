@@ -16,6 +16,7 @@ export function uploadFile(blob: Blob, kind: UploadKind, onProgress?: (p: number
         json = JSON.parse(xhr.responseText || "{}");
       } catch {}
       if (xhr.status < 300 && json.id) resolve({ id: json.id, status: json.status ?? "ready" });
+      else if (xhr.status === 413 && !json.error) reject(new Error("Arquivo grande demais. Tente um mais curtinho."));
       else reject(new Error(json.error || "Não consegui enviar o arquivo. Tente de novo."));
     };
     xhr.onerror = () => reject(new Error("Parece que a internet caiu. Tente de novo."));

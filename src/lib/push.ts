@@ -1,6 +1,9 @@
-import webpush from "web-push";
+import * as webpushNs from "web-push";
 import { eq, inArray, sql } from "drizzle-orm";
 import { db, schema } from "./db";
+
+// web-push é CommonJS: dependendo do empacotador, ele chega como `default` ou como o próprio objeto.
+const webpush: typeof webpushNs = (webpushNs as unknown as { default?: typeof webpushNs }).default ?? webpushNs;
 
 let configured = false;
 

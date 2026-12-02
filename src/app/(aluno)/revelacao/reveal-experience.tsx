@@ -121,7 +121,7 @@ export function RevealExperience({ giver, received, sent }: { giver: Person | nu
     return (
       <main className="mx-auto min-h-dvh max-w-md px-4 pb-10 pt-safe">
         <h1 className="pt-6 text-center font-display text-[28px] font-extrabold leading-tight">E teve mais gente mandando carinho! 🃏</h1>
-        <p className="mt-1 text-center text-[16px] text-ameixa-2">Cartinhas Coringa que você recebeu:</p>
+        <p className="mt-1 text-center text-[16px] text-ameixa-2">{extras.every((l) => l.kind === "extra") ? "Cartinhas Coringa que você recebeu:" : "Outras cartinhas que você recebeu:"}</p>
         <div className="mt-5 space-y-5">
           {extras.map((l) => (
             <div key={l.id}>
@@ -178,7 +178,7 @@ function WhoReveal({ giver, count, onNext }: { giver: Person | null; count: numb
   }, []);
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 text-center">
-      <h1 className="font-display text-[28px] font-extrabold leading-tight">{count ? `Quem escreveu essas ${count} cartinhas?` : "Quem era seu amigo do afeto?"}</h1>
+      <h1 className="font-display text-[28px] font-extrabold leading-tight">{count === 1 ? "Quem escreveu essa cartinha?" : count ? `Quem escreveu essas ${count} cartinhas?` : "Quem era seu amigo do afeto?"}</h1>
       <div className="relative mt-10 h-64 w-56 [perspective:900px]" aria-live="polite">
         <motion.div className="relative h-full w-full [transform-style:preserve-3d]" animate={{ rotateY: shown ? 180 : 0 }} transition={{ duration: 0.8, ease: "easeInOut" }}>
           <div className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-b-8 border-coral-esc bg-coral text-white [backface-visibility:hidden]">

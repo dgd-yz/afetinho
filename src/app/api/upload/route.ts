@@ -15,7 +15,7 @@ const LIMITS = {
   image: 25 * 1024 * 1024,
   doodle: 8 * 1024 * 1024,
   paper: 25 * 1024 * 1024,
-  video: 200 * 1024 * 1024,
+  video: 95 * 1024 * 1024, // Cloudflare (plano grátis) recusa envios acima de 100 MB
   audio: 30 * 1024 * 1024,
 } as const;
 type Kind = keyof typeof LIMITS;

@@ -48,7 +48,7 @@ dokku storage:ensure-directory amigo-do-afeto
 sudo chown -R 1000:1000 /var/lib/dokku/data/storage/amigo-do-afeto
 dokku storage:mount amigo-do-afeto /var/lib/dokku/data/storage/amigo-do-afeto:/app/storage
 
-# Domínio e limites de upload (vídeos de até 200 MB)
+# Domínio e limites de upload (vídeos de até 95 MB — o Cloudflare grátis barra acima de 100 MB)
 dokku domains:set amigo-do-afeto cartinha.example.com
 dokku nginx:set amigo-do-afeto client-max-body-size 210m
 dokku nginx:set amigo-do-afeto proxy-read-timeout 300s

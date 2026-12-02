@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildDays, canWriteDay, computeStreak, dayState, drawCycle, openDays, parseStudentList, prettyName, type MsgLite } from "./rules";
+import { buildDays, canWriteDay, computeStreak, dayState, drawCycle, isValidCpf, openDays, parseStudentList, prettyName, type MsgLite } from "./rules";
 import { moderate } from "./moderation";
 import { addDays, isWeekend, today, weekday } from "./time";
 
@@ -131,12 +131,17 @@ describe("sorteio", () => {
 
 describe("importação", () => {
   it("lê o formato copiado do PDF e o formato NOME;CPF", () => {
-    const { ok, errors } = parseStudentList("FULANA DE TAL DA SILVA 123.456.789-00\nBELTRANO DOS SANTOS;98765432100\nlinha ruim");
+    const { ok, errors } = parseStudentList("FULANA DE TAL DA SILVA 123.456.789-09\nBELTRANO DOS SANTOS;11144477735\nlinha ruim\nCICLANO ERRADO 123.456.789-00");
     expect(ok).toEqual([
-      { name: "Fulana de Tal da Silva", cpf: "12345678900" },
-      { name: "Beltrano dos Santos", cpf: "98765432100" },
+      { name: "Fulana de Tal da Silva", cpf: "12345678909" },
+      { name: "Beltrano dos Santos", cpf: "11144477735" },
     ]);
-    expect(errors).toEqual(["linha ruim"]);
+    expect(errors).toEqual(["linha ruim", "CICLANO ERRADO (CPF com número errado — confira)"]);
+  });
+  it("valida CPF", () => {
+    expect(isValidCpf("12345678909")).toBe(true);
+    expect(isValidCpf("12345678900")).toBe(false);
+    expect(isValidCpf("11111111111")).toBe(false);
   });
   it("formata nomes", () => {
     expect(prettyName("ÉRICO FICTÍCIO DA SILVA")).toBe("Érico Fictício da Silva");

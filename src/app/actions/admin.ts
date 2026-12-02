@@ -85,7 +85,7 @@ export async function setStudentActive(_: FormState, fd: FormData): Promise<Form
     else await removeFromCycle(game.id, id);
   }
   if (!active) await db.delete(schema.sessions).where(eq(schema.sessions.userId, id));
-  return done(active ? "Aluno reativado e incluído no sorteio." : "Aluno desativado e retirado do sorteio (o ciclo foi refeito sem ele).");
+  return done(active ? "Reativado e incluído de volta no sorteio." : "Desativado. Quem escrevia para essa pessoa agora escreve para o amigo que ela tinha tirado.");
 }
 
 export async function resetPassword(_: FormState, fd: FormData): Promise<FormState> {

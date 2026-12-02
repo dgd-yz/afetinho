@@ -130,7 +130,7 @@ export function Composer(props: Props) {
     const f = files?.[0];
     if (!f) return;
     setError(null);
-    if (f.size > 200 * 1024 * 1024) return setError("Vídeo grande demais (máx. 200 MB). Grave um mais curtinho.");
+    if (f.size > 95 * 1024 * 1024) return setError("Vídeo grande demais (máx. 95 MB). Grave um mais curtinho, uns 30 segundos.");
     const dur = await videoDuration(f);
     if (dur !== null && dur > 65) return setError("O vídeo pode ter no máximo 1 minuto.");
     void addFile(f, "video", URL.createObjectURL(f));
