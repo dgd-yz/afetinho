@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff8a3d" />
+    <title>Sem internet · Amigo do Afeto</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #fff6ec;
+        color: #3b1f2b;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .box { max-width: 340px; }
+      .env { font-size: 84px; animation: bob 2.4s ease-in-out infinite; }
+      h1 { font-size: 26px; margin: 12px 0 8px; }
+      p { font-size: 17px; line-height: 1.45; color: #6e4f5b; }
+      button {
+        margin-top: 18px;
+        font: inherit;
+        font-weight: 800;
+        font-size: 18px;
+        color: #fff;
+        background: #f0504c;
+        border: 0;
+        border-bottom: 5px solid #c23431;
+        border-radius: 16px;
+        padding: 14px 28px;
+        cursor: pointer;
+      }
+      button:focus-visible { outline: 3px solid #3b1f2b; outline-offset: 3px; }
+      @keyframes bob { 50% { transform: translateY(-8px); } }
+      @media (prefers-reduced-motion: reduce) { .env { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="box">
+      <div class="env" aria-hidden="true">💌</div>
+      <h1>Opa, sem internet!</h1>
+      <p>Sua cartinha precisa de internet para chegar. Se você estava escrevendo, o rascunho ficou guardado neste aparelho.</p>
+      <button type="button" onclick="location.reload()">Tentar de novo</button>
+    </main>
+  </body>
+</html>

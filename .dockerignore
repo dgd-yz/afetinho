@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.env*
+!.env.example
+dados
+storage
+.ui-check
+.claude
+*.log
+tsconfig.tsbuildinfo

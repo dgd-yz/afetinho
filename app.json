@@ -1,0 +1,15 @@
+{
+  "name": "amigo-do-afeto",
+  "healthchecks": {
+    "web": [
+      {
+        "type": "startup",
+        "name": "banco e servidor no ar",
+        "path": "/api/health",
+        "attempts": 10,
+        "wait": 3,
+        "timeout": 5
+      }
+    ]
+  }
+}
