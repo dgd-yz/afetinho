@@ -1,7 +1,7 @@
 // Turma de TESTE para experimentar o app no computador (nunca em produção).
 // Uso: npx tsx --env-file=.env.local scripts/dev-seed.ts --reset
 // Cria 6 alunos fictícios com CPFs inventados (válidos só no formato), sorteia e começa a brincadeira
-// com algumas cartinhas já escritas. Com --admin, imprime um cookie de sessão de professor para testes locais.
+// com algumas cartinhas já escritas. Com --admin (ou --admin-only, sem mexer nos dados), imprime um cookie de sessão de professor para testes locais.
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { eq, isNotNull } from "drizzle-orm";
 import { db, schema } from "../src/lib/db";
@@ -30,6 +30,10 @@ const AVATARES = ["🦊", "🐼", "🐸", "🦁", "🐨", "🐙"];
 const CORES = ["#FFC93C", "#FF8A3D", "#2EC4B6", "#B892FF", "#F0504C", "#7BD389"];
 
 async function main() {
+  if (process.argv.includes("--admin-only")) {
+    await adminSession();
+    process.exit(0);
+  }
   if (process.argv.includes("--reset")) {
     await db.delete(schema.notificationLog);
     await db.delete(schema.attachments);
@@ -115,24 +119,27 @@ async function main() {
   });
   console.log(`\nBrincadeira ativa de ${start} a ${addDays(start, 3)}, sorteio feito, ${letters.length + 1} cartinhas de exemplo.`);
 
-  if (process.argv.includes("--admin")) {
-    const username = (process.env.ADMIN_USER ?? "professor").toLowerCase();
-    let [admin] = await db.select().from(schema.users).where(eq(schema.users.username, username)).limit(1);
-    if (!admin) {
-      [admin] = await db
-        .insert(schema.users)
-        .values({ role: "admin", name: "Professor(a)", username, avatar: "🦉", color: "#B892FF", onboardedAt: new Date() })
-        .returning();
-    }
-    const token = randomBytes(32).toString("base64url");
-    await db.insert(schema.sessions).values({
-      id: createHash("sha256").update(token).digest("hex"),
-      userId: admin.id,
-      expiresAt: new Date(Date.now() + 86_400_000),
-    });
-    console.log(`\nCookie de professor (só para teste local, vale 24h): afeto_sess=${token}`);
-  }
+  if (process.argv.includes("--admin")) await adminSession();
   process.exit(0);
+}
+
+/** Sessão de professor para testar o painel localmente sem digitar a senha. */
+async function adminSession() {
+  const username = (process.env.ADMIN_USER ?? "professor").toLowerCase();
+  let [admin] = await db.select().from(schema.users).where(eq(schema.users.username, username)).limit(1);
+  if (!admin) {
+    [admin] = await db
+      .insert(schema.users)
+      .values({ role: "admin", name: "Professor(a)", username, avatar: "🦉", color: "#B892FF", onboardedAt: new Date() })
+      .returning();
+  }
+  const token = randomBytes(32).toString("base64url");
+  await db.insert(schema.sessions).values({
+    id: createHash("sha256").update(token).digest("hex"),
+    userId: admin.id,
+    expiresAt: new Date(Date.now() + 86_400_000),
+  });
+  console.log(`\nCookie de professor (só para teste local, vale 24h): afeto_sess=${token}`);
 }
 
 main().catch((e) => {

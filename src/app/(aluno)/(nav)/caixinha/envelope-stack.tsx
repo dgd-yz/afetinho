@@ -26,7 +26,7 @@ export function EnvelopeStack({ count }: { count: number | null }) {
           <svg
             key={i}
             viewBox="0 0 200 130"
-            className="absolute left-1/2 w-52 -translate-x-1/2"
+            className="absolute left-1/2 w-52"
             style={{ bottom: i * 14, transform: `translateX(-50%) rotate(${[-4, 3, -2, 5, -3, 2, -5][i]}deg)`, opacity: count === 0 ? 0.35 : 1 }}
             aria-hidden="true"
           >

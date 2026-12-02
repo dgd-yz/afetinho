@@ -159,7 +159,8 @@ export async function sendLetter(input: z.input<typeof Letter>): Promise<SendRes
     throw e;
   }
   const after = await loadStudentState(u);
-  revalidatePath("/", "layout");
+  // Sem revalidatePath aqui: recarregar /escrever trocaria a tela de comemoração por "já lacrou".
+  // As outras páginas são dinâmicas e já vêm atualizadas na próxima navegação.
   return { ok: true, streak: after.streak.streak, atRiskBefore: before.streak.atRisk, kind: L.kind };
 }
 

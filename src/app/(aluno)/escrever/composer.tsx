@@ -400,7 +400,7 @@ export function Composer(props: Props) {
                 disabled={!on && stickers.length >= 3}
                 className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2 disabled:opacity-40 ${on ? "border-tangerina bg-sol-claro" : "border-borda bg-white"}`}
               >
-                <AnimatedEmoji code={s.code} char={s.char} size={48} />
+                <AnimatedEmoji code={s.code} char={s.char} size={48} still />
                 <span className="text-[12px] font-bold leading-tight">{s.label}</span>
               </button>
             );

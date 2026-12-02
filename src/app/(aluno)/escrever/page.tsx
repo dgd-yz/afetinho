@@ -54,7 +54,7 @@ export default async function EscreverPage({ searchParams }: PageProps<"/escreve
     );
   }
 
-  const d = s.trail.find((x) => x.day === dia);
+  const d = s.trail.find((x) => x.day === (dia ?? s.todayStr));
   if (!d || !s.receiver) return <Closed text="Esse dia não existe na brincadeira." />;
   if (!d.canWrite) {
     const written = ["done", "recovered", "paper", "bonus-done"].includes(d.state);
