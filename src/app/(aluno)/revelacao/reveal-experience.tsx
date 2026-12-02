@@ -5,10 +5,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { setReaction } from "@/app/actions/student";
-import { REACTIONS } from "@/lib/content";
+import { REACTIONS, REACTION_ART } from "@/lib/content";
 import type { LetterRow } from "@/lib/letters";
 import { dayLabel } from "@/lib/time";
 import { LetterView } from "@/components/letter-view";
+import { ReactionArt } from "@/components/fluent";
 import { Avatar, Button } from "@/components/ui";
 import { Mascot } from "@/components/mascot";
 import { fireConfetti, vibrate } from "@/components/confetti";
@@ -149,7 +150,7 @@ function Reactions({ id, value, onChange }: { id: string; value: string | null |
           key={e}
           type="button"
           aria-pressed={value === e}
-          aria-label={`Reagir com ${e}`}
+          aria-label={`Reagir com ${REACTION_ART[e]?.label ?? e}`}
           onClick={() => {
             onChange(e);
             vibrate(15);
@@ -157,9 +158,9 @@ function Reactions({ id, value, onChange }: { id: string; value: string | null |
               await setReaction(id, e);
             });
           }}
-          className={`flex h-12 w-12 items-center justify-center rounded-full border-2 text-[24px] transition-transform active:scale-90 ${value === e ? "scale-110 border-tangerina bg-sol-claro" : "border-borda bg-white"}`}
+          className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition-transform active:scale-90 ${value === e ? "scale-110 border-tangerina bg-sol-claro" : "border-borda bg-white"}`}
         >
-          {e}
+          <ReactionArt emoji={e} size={30} className={value === e ? "animate-pop" : ""} />
         </button>
       ))}
     </div>
@@ -277,7 +278,12 @@ function AllLetters({
             {tab === "recebidas" ? (
               <Reactions id={l.id} value={reactions[l.id]} onChange={(e) => setReactions((r) => ({ ...r, [l.id]: e }))} />
             ) : (
-              l.reaction && <p className="mt-2 text-center text-[15px] font-bold">Reação recebida: <span className="text-[22px]">{l.reaction}</span></p>
+              l.reaction && (
+                <p className="mt-2 flex items-center justify-center gap-2 text-[15px] font-bold">
+                  Reação recebida: <ReactionArt emoji={l.reaction} size={30} />
+                  <span className="sr-only">{REACTION_ART[l.reaction]?.label ?? l.reaction}</span>
+                </p>
+              )
             )}
           </div>
         ))}

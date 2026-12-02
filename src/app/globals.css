@@ -171,6 +171,98 @@ dialog.sheet[open] {
   }
 }
 
+/* ── Figurinhas do Afetinho (src/components/sticker.tsx) ──
+   Toda animação começa e termina na pose neutra. Ficam pausadas, e tocam quando a figurinha
+   está "viva" (.is-live, dentro da cartinha) ou com o dedo/mouse sobre o botão que a contém. */
+.stk .stk-bob { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-bob 2.2s ease-in-out infinite; }
+.stk .stk-hop { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-hop 1.1s ease-in-out infinite; }
+.stk .stk-flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-flicker 0.9s ease-in-out infinite; }
+.stk .stk-thrust { transform-box: fill-box; transform-origin: 100% 50%; animation: stk-thrust 0.35s ease-in-out infinite; }
+.stk .stk-twinkle { transform-box: fill-box; transform-origin: 50% 50%; animation: stk-twinkle 1.6s ease-in-out infinite; }
+.stk .stk-beat { transform-box: fill-box; transform-origin: 50% 50%; animation: stk-beat 1.2s ease-in-out infinite; }
+.stk .stk-pop { transform-box: fill-box; transform-origin: 50% 50%; animation: stk-pop 1.2s ease-in-out infinite; }
+.stk .stk-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: stk-glow 1.4s ease-in-out infinite; }
+.stk .stk-wave { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-wave 1.4s ease-in-out infinite; }
+.stk .stk-hug-l { transform-box: fill-box; animation: stk-hug-l 1.6s ease-in-out infinite; }
+.stk .stk-hug-r { transform-box: fill-box; animation: stk-hug-r 1.6s ease-in-out infinite; }
+.stk .stk-shake { transform-box: fill-box; transform-origin: 50% 70%; animation: stk-shake 0.55s ease-in-out infinite; }
+.stk .stk-tremble { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-tremble 0.4s ease-in-out infinite; }
+.stk .stk-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-sway 2.6s ease-in-out infinite; }
+.stk .stk-rock { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-rock 1s ease-in-out infinite; }
+.stk .stk-nod { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-nod 2.4s ease-in-out infinite; }
+.stk .stk-spin { transform-box: fill-box; transform-origin: 50% 50%; animation: stk-spin 10s linear infinite; }
+.stk .stk-float { transform-box: fill-box; transform-origin: 50% 50%; animation: stk-float 2.4s ease-out infinite; }
+.stk .stk-clap-l { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-clap-l 0.7s ease-in-out infinite; }
+.stk .stk-clap-r { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-clap-r 0.7s ease-in-out infinite; }
+.stk .stk-flash { animation: stk-flash 0.7s ease-in-out infinite; }
+.stk .stk-jitter { transform-box: fill-box; animation: stk-jitter 0.3s linear infinite; }
+.stk .stk-wiggle { transform-box: fill-box; animation: stk-wiggle 1.3s ease-in-out infinite; }
+.stk .stk-wag { transform-box: fill-box; animation: stk-wag 0.9s ease-in-out infinite; }
+.stk .stk-pump { transform-box: fill-box; animation: stk-pump 1.2s ease-in-out infinite; }
+.stk:not(.is-live) [class*="stk-"] { animation-play-state: paused; }
+:is(button, a):is(:hover, :focus-visible) .stk [class*="stk-"] { animation-play-state: running; }
+
+@keyframes stk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes stk-hop {
+  0%, 70%, 100% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-6px) scale(0.97, 1.03); }
+  55% { transform: translateY(0) scale(1.04, 0.96); }
+}
+@keyframes stk-flicker {
+  0%, 100% { transform: scale(1, 1); }
+  25% { transform: scale(0.94, 1.07); }
+  50% { transform: scale(1.04, 0.95); }
+  75% { transform: scale(0.97, 1.04); }
+}
+@keyframes stk-thrust { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.2); } }
+@keyframes stk-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(0.45) rotate(45deg); opacity: 0.6; } }
+@keyframes stk-beat {
+  0%, 60%, 100% { transform: scale(1); }
+  15% { transform: scale(1.14); }
+  30% { transform: scale(0.97); }
+  45% { transform: scale(1.08); }
+}
+@keyframes stk-pop { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.12); } 60% { transform: scale(0.96); } }
+@keyframes stk-glow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.18); opacity: 0.4; } }
+@keyframes stk-wave {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-16deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-12deg); }
+  80% { transform: rotate(6deg); }
+}
+@keyframes stk-hug-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+@keyframes stk-hug-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes stk-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-4deg) translateY(-1px); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg) translateY(-1px); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes stk-tremble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.5deg); } }
+@keyframes stk-sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@keyframes stk-rock { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(5deg); } }
+@keyframes stk-nod { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(4deg) translateY(1px); } 85% { transform: rotate(0); } }
+@keyframes stk-spin { to { transform: rotate(360deg); } }
+@keyframes stk-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+  75% { transform: translateY(-12px) scale(0.7); opacity: 0; }
+  76% { transform: translateY(6px) scale(0.6); opacity: 0; }
+}
+@keyframes stk-clap-l { 0%, 100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(-4px) rotate(-6deg); } }
+@keyframes stk-clap-r { 0%, 100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(4px) rotate(6deg); } }
+@keyframes stk-flash { 0%, 30%, 100% { opacity: 1; } 45%, 85% { opacity: 0; } }
+@keyframes stk-jitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(0.8px, -0.8px); }
+  50% { transform: translate(-0.6px, 0.6px); }
+  75% { transform: translate(0.6px, 0.8px); }
+}
+@keyframes stk-wiggle { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-8deg); } 70% { transform: rotate(6deg); } }
+@keyframes stk-wag { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(16deg); } }
+@keyframes stk-pump { 0%, 100% { transform: rotate(0); } 40%, 60% { transform: rotate(-12deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

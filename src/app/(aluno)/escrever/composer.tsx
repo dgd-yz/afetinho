@@ -7,7 +7,8 @@ import { ArrowLeft, Brush, Camera, Check, Gift, Lightbulb, Loader2, Mic, Smile, 
 import { sendLetter } from "@/app/actions/student";
 import { GIFTS, PAPERS, SEALS, STICKERS, giftById, stickerById } from "@/lib/content";
 import { compressImage, uploadFile, videoDuration, type UploadKind } from "@/lib/client-upload";
-import { AnimatedEmoji } from "@/components/emoji";
+import { Sticker } from "@/components/sticker";
+import { GiftArt } from "@/components/fluent";
 import { AudioRecorder } from "@/components/audio-recorder";
 import { DoodlePad } from "@/components/doodle-pad";
 import { Sheet } from "@/components/sheet";
@@ -265,7 +266,8 @@ export function Composer(props: Props) {
         {showPrompt && <p className="mt-2 rounded-2xl border-2 border-dashed border-sol-esc bg-white px-4 py-3 text-[16px] font-semibold">💡 {prompt}</p>}
       </div>
 
-      <fieldset className="mt-4">
+      {/* min-w-0: fieldset cresce até caber o conteúdo e empurraria a tela para o lado */}
+      <fieldset className="mt-4 min-w-0">
         <legend className="mb-2 font-display text-[17px] font-bold">Papel de carta</legend>
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
           {PAPERS.map((p) => (
@@ -302,7 +304,7 @@ export function Composer(props: Props) {
               const s = stickerById(id)!;
               return (
                 <button key={id} type="button" onClick={() => toggleSticker(id)} className="relative" aria-label={`Remover figurinha ${s.label}`}>
-                  <AnimatedEmoji code={s.code} char={s.char} size={56} />
+                  <Sticker id={s.id} size={64} live />
                   <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-ameixa text-white">
                     <X aria-hidden="true" size={12} strokeWidth={3} />
                   </span>
@@ -313,9 +315,7 @@ export function Composer(props: Props) {
         )}
         {gift && (
           <div className="mt-3 flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 font-sans text-[15px] font-bold">
-            <span className="text-[26px]" aria-hidden="true">
-              {giftById(gift)?.char}
-            </span>
+            <GiftArt id={gift} size={32} />
             <span className="flex-1">{giftById(gift)?.name}</span>
             <button type="button" onClick={() => setGift(null)} aria-label="Remover presentinho" className="rounded-full p-1 hover:bg-creme-2">
               <X aria-hidden="true" size={18} />
@@ -400,7 +400,7 @@ export function Composer(props: Props) {
                 disabled={!on && stickers.length >= 3}
                 className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2 disabled:opacity-40 ${on ? "border-tangerina bg-sol-claro" : "border-borda bg-white"}`}
               >
-                <AnimatedEmoji code={s.code} char={s.char} size={48} still />
+                <Sticker id={s.id} size={56} live={on} />
                 <span className="text-[12px] font-bold leading-tight">{s.label}</span>
               </button>
             );
@@ -425,9 +425,7 @@ export function Composer(props: Props) {
               aria-pressed={gift === g.id}
               className={`flex items-center gap-2 rounded-2xl border-2 p-3 text-left ${gift === g.id ? "border-tangerina bg-sol-claro" : "border-borda bg-white"}`}
             >
-              <span className="text-[32px] leading-none" aria-hidden="true">
-                {g.char}
-              </span>
+              <GiftArt id={g.id} size={40} />
               <span className="text-[14px] font-bold leading-tight">{g.name}</span>
             </button>
           ))}

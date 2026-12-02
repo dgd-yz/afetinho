@@ -136,4 +136,5 @@ Rode o app com **um** processo web (o padrão). Os lembretes e a conversão de v
 - O aluno pode trocar a senha no Perfil. Se esquecer, em **Alunos** você volta a senha para o CPF.
 - **Ofensiva**: +1 por dia de aula escrito no dia. Recuperar um dia atrasado conta a cartinha, mas zera a ofensiva — a não ser que o aluno tenha um **escudo** 🛡️ (ganha 1 a cada 3 dias seguidos).
 
-Emojis animados: [Noto Emoji Animation](https://googlefonts.github.io/noto-emoji-animation/) (Google, CC BY 4.0).
+Figurinhas do Afetinho: desenho original em SVG (`src/components/sticker.tsx`).
+Presentes e reações 3D: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (Microsoft, licença MIT — ver `public/emoji/LICENSE-fluentui-emoji.txt`).

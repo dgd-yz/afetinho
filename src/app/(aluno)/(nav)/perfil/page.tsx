@@ -81,7 +81,7 @@ export default async function PerfilPage() {
           <LogOut aria-hidden="true" size={20} /> Sair
         </Button>
       </form>
-      <p className="pb-2 text-center text-[12px] text-ameixa-2">Figurinhas animadas: Noto Emoji (Google), licença CC BY 4.0.</p>
+      <p className="pb-2 text-center text-[12px] text-ameixa-2">Figurinhas do Afetinho: desenho original. Presentes e reações 3D: Fluent Emoji (Microsoft), licença MIT.</p>
     </main>
   );
 }

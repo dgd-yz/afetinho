@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { giftById, stickerById } from "@/lib/content";
-import { AnimatedEmoji } from "./emoji";
+import { Sticker } from "./sticker";
+import { GiftArt, WrappedGiftArt } from "./fluent";
 import { Avatar } from "./ui";
 import { vibrate } from "./confetti";
 
@@ -35,9 +36,7 @@ export function GiftBox({ giftId, interactive = true }: { giftId: string; intera
         className="flex w-full items-center gap-3 rounded-2xl border-2 border-dashed border-coral bg-[#fff0ef] p-3 text-left"
         aria-label="Abrir presentinho"
       >
-        <span className="animate-shake text-[40px] leading-none" aria-hidden="true">
-          🎁
-        </span>
+        <WrappedGiftArt size={48} className="animate-shake" />
         <span className="font-display text-[18px] font-bold text-coral-esc">Tem um presentinho! Toque para abrir</span>
       </button>
     );
@@ -49,9 +48,7 @@ export function GiftBox({ giftId, interactive = true }: { giftId: string; intera
       transition={{ type: "spring", stiffness: 300, damping: 15 }}
       className="flex items-center gap-3 rounded-2xl bg-sol-claro p-3"
     >
-      <span className="text-[44px] leading-none" aria-hidden="true">
-        {g.char}
-      </span>
+      <GiftArt id={g.id} size={56} />
       <span>
         <span className="block font-display text-[18px] font-bold leading-tight">{g.name}</span>
         <span className="block text-[14px] text-ameixa-2">{g.desc}</span>
@@ -131,7 +128,7 @@ export function LetterView({
             if (!s) return null;
             return (
               <span key={id} className="flex flex-col items-center" style={{ transform: `rotate(${[-6, 4, -2][i % 3]}deg)` }}>
-                <AnimatedEmoji code={s.code} char={s.char} size={72} label={s.label} />
+                <Sticker id={s.id} size={84} live label={s.label} />
                 <span className="rounded-full bg-white px-2 font-sans text-[12px] font-extrabold">{s.label}</span>
               </span>
             );

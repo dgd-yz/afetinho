@@ -1,5 +1,7 @@
 /* Service worker do Amigo do Afeto: página offline, notificações e cache leve dos arquivos estáticos. */
-const VERSION = "afeto-v1";
+const VERSION = "afeto-v2"; // troque ao mudar arquivos de /icons ou /emoji, para limpar o cache antigo
+// No computador (next dev) os arquivos do Next mudam sem trocar de nome: lá não guardamos nada em cache.
+const DEV = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 const OFFLINE = "/offline.html";
 const PRECACHE = [OFFLINE, "/icons/icon-192.png", "/icons/badge-72.png"];
 
@@ -33,8 +35,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Arquivos estáticos com hash do Next e ícones: cache primeiro.
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  // Arquivos estáticos com hash do Next, ícones e emojis: cache primeiro.
+  if (!DEV && (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/emoji/"))) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>

@@ -1,40 +1,37 @@
 // Catálogo de figurinhas, presentinhos, papéis, selos, avatares, desafios e conquistas.
 // Tudo com tema de AMIZADE — nada romântico.
 
-/** Emoji animado do Google Noto (CC BY 4.0). Cai para o emoji nativo se não existir. */
-export function notoUrl(code: string) {
-  return `https://fonts.gstatic.com/s/e/notoemoji/latest/${code}/512.webp`;
-}
-
-export type Sticker = { id: string; char: string; code: string; label: string };
+/** Figurinhas do Afetinho (desenho original, ver src/components/sticker.tsx). O id fica salvo nas cartinhas: não mude. */
+export type Sticker = { id: string; label: string };
 
 export const STICKERS: Sticker[] = [
-  { id: "fogo", char: "🔥", code: "1f525", label: "Você é fogo" },
-  { id: "tamojunto", char: "🙌", code: "1f64c", label: "Tamo junto" },
-  { id: "abraco", char: "🤗", code: "1f917", label: "Abraço!" },
-  { id: "kkk", char: "😂", code: "1f602", label: "KKKKK" },
-  { id: "fofura", char: "🥹", code: "1f979", label: "Fofura" },
-  { id: "amizade", char: "💛", code: "1f49b", label: "Amizade" },
-  { id: "arrasou", char: "🎉", code: "1f389", label: "Arrasou" },
-  { id: "campeao", char: "🏆", code: "1f3c6", label: "Campeã(o)" },
-  { id: "foguete", char: "🚀", code: "1f680", label: "Vai longe" },
-  { id: "palmas", char: "👏", code: "1f44f", label: "Palmas!" },
-  { id: "forca", char: "💪", code: "1f4aa", label: "Força!" },
-  { id: "estilo", char: "😎", code: "1f60e", label: "Estilo" },
-  { id: "pizza", char: "🍕", code: "1f355", label: "Bora dividir" },
-  { id: "bomdia", char: "☀️", code: "2600_fe0f", label: "Bom dia!" },
-  { id: "parceria", char: "🤝", code: "1f91d", label: "Parceria" },
-  { id: "carinho", char: "🫶", code: "1faf6", label: "Carinho" },
-  { id: "vibes", char: "🌈", code: "1f308", label: "Good vibes" },
-  { id: "sorte", char: "🍀", code: "1f340", label: "Boa sorte" },
-  { id: "uau", char: "🤩", code: "1f929", label: "Uau!" },
-  { id: "brilha", char: "✨", code: "2728", label: "Brilha" },
-  { id: "miau", char: "🐱", code: "1f431", label: "Miau" },
-  { id: "rindo", char: "😆", code: "1f606", label: "Rindo alto" },
-  { id: "genio", char: "🧠", code: "1f9e0", label: "Gênio" },
-  { id: "estrela", char: "⭐", code: "2b50", label: "Estrela" },
+  { id: "fogo", label: "Você é fogo" },
+  { id: "tamojunto", label: "Tamo junto" },
+  { id: "abraco", label: "Abraço!" },
+  { id: "kkk", label: "KKKKK" },
+  { id: "fofura", label: "Fofura" },
+  { id: "amizade", label: "Amizade" },
+  { id: "arrasou", label: "Arrasou" },
+  { id: "campeao", label: "Campeã(o)" },
+  { id: "foguete", label: "Vai longe" },
+  { id: "palmas", label: "Palmas!" },
+  { id: "forca", label: "Força!" },
+  { id: "estilo", label: "Estilo" },
+  { id: "pizza", label: "Bora dividir" },
+  { id: "bomdia", label: "Bom dia!" },
+  { id: "parceria", label: "Parceria" },
+  { id: "carinho", label: "Carinho" },
+  { id: "vibes", label: "Good vibes" },
+  { id: "sorte", label: "Boa sorte" },
+  { id: "uau", label: "Uau!" },
+  { id: "brilha", label: "Brilha" },
+  { id: "miau", label: "Miau" },
+  { id: "rindo", label: "Rindo alto" },
+  { id: "genio", label: "Gênio" },
+  { id: "estrela", label: "Estrela" },
 ];
 
+/** Presentinhos: arte em /public/emoji/presentes/{id}.webp (Fluent Emoji 3D, Microsoft, MIT). `char` é a reserva em texto. */
 export type Gift = { id: string; char: string; name: string; desc: string };
 
 export const GIFTS: Gift[] = [
@@ -137,7 +134,17 @@ export const ACHIEVEMENTS: Achievement[] = [
   { code: "conectado", emoji: "🔔", title: "Conectado(a)", desc: "Ativou os lembretes.", test: (s) => s.connected },
 ];
 
+/** Reações da revelação. O emoji em si fica salvo no banco; a arte 3D vem de /public/emoji/reacoes/{file}.webp. */
 export const REACTIONS = ["😂", "🥹", "🔥", "🫶", "🤯", "👏"];
+
+export const REACTION_ART: Record<string, { file: string; label: string }> = {
+  "😂": { file: "risada", label: "risada" },
+  "🥹": { file: "emocionado", label: "emoção" },
+  "🔥": { file: "fogo", label: "fogo" },
+  "🫶": { file: "coracao", label: "carinho" },
+  "🤯": { file: "explodiu", label: "cabeça explodindo" },
+  "👏": { file: "palmas", label: "palmas" },
+};
 
 export function stickerById(id: string) {
   return STICKERS.find((s) => s.id === id);
