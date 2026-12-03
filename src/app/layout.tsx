@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito, Patrick_Hand } from "next/font/google";
 import { PwaBoot } from "@/components/pwa-boot";
+import { InstallNudge } from "@/components/install-nudge";
 import "./globals.css";
 
 const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <PwaBoot />
+        <InstallNudge />
         {children}
       </body>
     </html>

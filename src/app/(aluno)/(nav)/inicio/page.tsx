@@ -9,7 +9,6 @@ import { dayLabel, ddmm, weekdayName } from "@/lib/time";
 import { Mascot, SpeechBubble, type MascotMood } from "@/components/mascot";
 import { Avatar, ButtonLink, Card, Pill } from "@/components/ui";
 import { Trail } from "@/components/trail";
-import { InstallCard } from "@/components/install-card";
 import { PushToggle } from "@/components/push-toggle";
 
 export const metadata: Metadata = { title: "Início" };
@@ -182,7 +181,6 @@ export default async function InicioPage() {
 
       {s.phase !== "revealed" && (
         <div className="mt-5 space-y-4">
-          <InstallCard />
           {!push && (
             <Card>
               <h2 className="mb-3 font-display text-[20px] font-bold">Ative os lembretes 🔔</h2>

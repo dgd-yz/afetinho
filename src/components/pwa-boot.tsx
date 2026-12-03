@@ -12,6 +12,15 @@ declare global {
   }
 }
 
+/** Marca no aparelho que o app já foi instalado (o Android divide esse armazenamento entre o Chrome e o app). */
+export const INSTALLED_KEY = "afeto:app-instalado";
+
+function rememberInstalled() {
+  try {
+    localStorage.setItem(INSTALLED_KEY, "1");
+  } catch {}
+}
+
 export function isStandalone() {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
@@ -36,9 +45,11 @@ export function PwaBoot() {
     window.addEventListener("beforeinstallprompt", onPrompt);
     const onInstalled = () => {
       window.__afetoInstall = null;
+      rememberInstalled();
       fetch("/api/pwa", { method: "POST" }).catch(() => {});
     };
     window.addEventListener("appinstalled", onInstalled);
+    if (isStandalone()) rememberInstalled();
     if (isStandalone() && !sessionStorage.getItem("afeto-pwa-reported")) {
       fetch("/api/pwa", { method: "POST" })
         .then((r) => r.ok && sessionStorage.setItem("afeto-pwa-reported", "1"))
