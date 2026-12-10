@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, Brush, Camera, Check, Gift, Lightbulb, Loader2, Mic, Smile, Video, X } from "lucide-react";
 import { sendLetter } from "@/app/actions/student";
+import { sendTeacherLetter } from "@/app/actions/teacher";
 import { GIFTS, PAPERS, SEALS, STICKERS, giftById, stickerById } from "@/lib/content";
 import { compressImage, uploadFile, videoDuration, type UploadKind } from "@/lib/client-upload";
 import { Sticker } from "@/components/sticker";
@@ -27,22 +28,26 @@ type Att = {
 };
 
 type Props = {
-  kind: "daily" | "extra";
+  /** "teacher": o professor escrevendo pelo painel (uma cartinha por aluno). */
+  kind: "daily" | "extra" | "teacher";
   day?: string;
   draftKey: string;
   heading: string;
   subheading: string;
   recipient: { id: string; name: string; fullName: string; avatar: string; color: string };
+  /** Desafio do dia; vazio esconde o botão de ideia. */
   prompt: string;
   late: boolean;
 };
 
-const MAX = 1000;
 const MIN = 10;
 const UNDO_SECONDS = 5;
 
 export function Composer(props: Props) {
   const { kind, day, draftKey, heading, subheading, recipient, prompt } = props;
+  const teacher = kind === "teacher";
+  const MAX = teacher ? 2000 : 1000;
+  const home = teacher ? "/admin/escrever" : "/inicio";
   const storageKey = `afeto:rascunho:${draftKey}`;
   const [body, setBody] = useState("");
   const [paper, setPaper] = useState("pautado");
@@ -77,7 +82,7 @@ export function Composer(props: Props) {
       }
     } catch {}
     loaded.current = true;
-  }, [storageKey]);
+  }, [storageKey, MAX]);
 
   useEffect(() => {
     if (!loaded.current || phase === "done") return;
@@ -173,26 +178,38 @@ export function Composer(props: Props) {
   function actuallySend() {
     start(async () => {
       try {
-        const r = await sendLetter({
-          kind,
-          day,
-          recipientId: kind === "extra" ? recipient.id : undefined,
-          body,
-          paper,
-          stickers,
-          gift,
-          seal,
-          attachmentIds: atts.filter((a) => a.id && a.status !== "error").map((a) => a.id!),
-        });
-        if (!r.ok) {
-          setPhase("write");
-          setError(r.error);
-          return;
+        const attachmentIds = atts.filter((a) => a.id && a.status !== "error").map((a) => a.id!);
+        let streak = 0;
+        if (kind === "teacher") {
+          const r = await sendTeacherLetter({ recipientId: recipient.id, body, paper, stickers, gift, seal, attachmentIds });
+          if (!r.ok) {
+            setPhase("write");
+            setError(r.error);
+            return;
+          }
+        } else {
+          const r = await sendLetter({
+            kind,
+            day,
+            recipientId: kind === "extra" ? recipient.id : undefined,
+            body,
+            paper,
+            stickers,
+            gift,
+            seal,
+            attachmentIds,
+          });
+          if (!r.ok) {
+            setPhase("write");
+            setError(r.error);
+            return;
+          }
+          streak = r.streak;
         }
         try {
           localStorage.removeItem(storageKey);
         } catch {}
-        setResult({ streak: r.streak });
+        setResult({ streak });
         setPhase("done");
         vibrate([50, 80, 120]);
         setTimeout(() => fireConfetti(true), 250);
@@ -209,9 +226,15 @@ export function Composer(props: Props) {
         <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 200, damping: 14 }}>
           <Mascot mood="proud" size={150} />
         </motion.div>
-        <h1 className="mt-4 font-display text-[34px] font-extrabold leading-tight">{kind === "extra" ? "Coringa enviada! 🃏" : "Cartinha lacrada! 💌"}</h1>
+        <h1 className="mt-4 font-display text-[34px] font-extrabold leading-tight">
+          {kind === "extra" ? "Coringa enviada! 🃏" : teacher ? "Cartinha enviada! 💛" : "Cartinha lacrada! 💌"}
+        </h1>
         <p className="mt-2 max-w-xs text-[17px] font-semibold text-ameixa-2">
-          {kind === "extra" ? `${recipient.name} só vai descobrir no Dia da Revelação.` : "Guardadinha a sete chaves até o Dia da Revelação."}
+          {kind === "extra"
+            ? `${recipient.name} só vai descobrir no Dia da Revelação.`
+            : teacher
+              ? `Já está na caixinha de ${recipient.name}, lacrada até o Dia da Revelação.`
+              : "Guardadinha a sete chaves até o Dia da Revelação."}
         </p>
         {kind === "daily" && result && result.streak > 0 && (
           <motion.div
@@ -227,8 +250,8 @@ export function Composer(props: Props) {
             <span className="font-display text-[17px] font-bold">{result.streak === 1 ? "dia de ofensiva" : "dias de ofensiva"}</span>
           </motion.div>
         )}
-        <ButtonLink href="/inicio" variant="coral" size="lg" className="mt-10 w-full">
-          Voltar ao início
+        <ButtonLink href={home} variant="coral" size="lg" className="mt-10 w-full">
+          {teacher ? "Escrever para outro aluno" : "Voltar ao início"}
         </ButtonLink>
       </main>
     );
@@ -237,7 +260,7 @@ export function Composer(props: Props) {
   return (
     <main className="mx-auto min-h-dvh max-w-md px-4 pb-36 pt-safe">
       <header className="flex items-center gap-3 py-4">
-        <Link href="/inicio" aria-label="Voltar ao início" className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-ameixa border-2 border-borda">
+        <Link href={home} aria-label={teacher ? "Voltar para a lista de alunos" : "Voltar ao início"} className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-ameixa border-2 border-borda">
           <ArrowLeft aria-hidden="true" size={22} />
         </Link>
         <div className="min-w-0">
@@ -254,17 +277,19 @@ export function Composer(props: Props) {
         </div>
       </div>
 
-      <div className="mt-3">
-        <button
-          type="button"
-          onClick={() => setShowPrompt((v) => !v)}
-          aria-expanded={showPrompt}
-          className="flex w-full items-center gap-2 rounded-2xl bg-sol-claro px-4 py-3 text-left text-[15px] font-bold"
-        >
-          <Lightbulb aria-hidden="true" size={20} className="shrink-0" /> Sem ideia? Veja o desafio do dia
-        </button>
-        {showPrompt && <p className="mt-2 rounded-2xl border-2 border-dashed border-sol-esc bg-white px-4 py-3 text-[16px] font-semibold">💡 {prompt}</p>}
-      </div>
+      {prompt && (
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={() => setShowPrompt((v) => !v)}
+            aria-expanded={showPrompt}
+            className="flex w-full items-center gap-2 rounded-2xl bg-sol-claro px-4 py-3 text-left text-[15px] font-bold"
+          >
+            <Lightbulb aria-hidden="true" size={20} className="shrink-0" /> Sem ideia? Veja o desafio do dia
+          </button>
+          {showPrompt && <p className="mt-2 rounded-2xl border-2 border-dashed border-sol-esc bg-white px-4 py-3 text-[16px] font-semibold">💡 {prompt}</p>}
+        </div>
+      )}
 
       {/* min-w-0: fieldset cresce até caber o conteúdo e empurraria a tela para o lado */}
       <fieldset className="mt-4 min-w-0">
@@ -455,7 +480,11 @@ export function Composer(props: Props) {
       </Sheet>
 
       <Sheet open={sheet === "seal"} onClose={() => setSheet(null)} title="Escolha o selo do envelope">
-        <p className="mb-3 text-[15px] text-ameixa-2">Depois de lacrada, nem você consegue ler de novo. Tudo certo?</p>
+        <p className="mb-3 text-[15px] text-ameixa-2">
+          {teacher
+            ? `Depois de lacrada, vai direto para a caixinha de ${recipient.name} e não dá mais para mudar. Tudo certo?`
+            : "Depois de lacrada, nem você consegue ler de novo. Tudo certo?"}
+        </p>
         <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Selo">
           {SEALS.map((s) => (
             <button

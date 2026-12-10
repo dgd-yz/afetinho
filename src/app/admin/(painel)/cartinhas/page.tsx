@@ -30,6 +30,7 @@ export default async function CartinhasPage({ searchParams }: PageProps<"/admin/
   if (filtro === "sinalizadas") letters = letters.filter((l) => l.flagged);
   if (filtro === "escondidas") letters = letters.filter((l) => l.hidden);
   if (filtro === "coringa") letters = letters.filter((l) => l.kind === "extra");
+  if (filtro === "professor") letters = letters.filter((l) => l.kind === "teacher");
   if (filtro === "papel") letters = letters.filter((l) => l.channel === "paper");
   letters.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
@@ -58,6 +59,7 @@ export default async function CartinhasPage({ searchParams }: PageProps<"/admin/
             <option value="sinalizadas">⚠️ Sinalizadas</option>
             <option value="escondidas">Escondidas</option>
             <option value="coringa">Coringas</option>
+            <option value="professor">Do professor</option>
             <option value="papel">Papel</option>
           </select>
         </label>
@@ -73,7 +75,7 @@ export default async function CartinhasPage({ searchParams }: PageProps<"/admin/
               <span className="font-bold">
                 {l.sender.name} → {l.recipient.name}
               </span>
-              <span className="rounded-full bg-creme-2 px-2 py-0.5 font-bold">{l.kind === "extra" ? "🃏 Coringa" : l.day ? dayLabel(l.day) : ""}</span>
+              <span className="rounded-full bg-creme-2 px-2 py-0.5 font-bold">{l.kind === "extra" ? "🃏 Coringa" : l.kind === "teacher" ? "💌 Do professor" : l.day ? dayLabel(l.day) : ""}</span>
               {l.late && <span className="rounded-full bg-sol-claro px-2 py-0.5 font-bold">recuperada</span>}
               {l.flagged && <span className="rounded-full bg-coral/15 px-2 py-0.5 font-bold text-coral-esc">⚠️ sinalizada</span>}
               {l.hidden && <span className="rounded-full bg-ameixa px-2 py-0.5 font-bold text-white">escondida</span>}

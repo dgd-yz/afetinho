@@ -9,6 +9,7 @@ const ITEMS = [
   { href: "/admin/alunos", label: "Alunos" },
   { href: "/admin/papel", label: "Papel" },
   { href: "/admin/cartinhas", label: "Cartinhas" },
+  { href: "/admin/escrever", label: "Escrever 💌" },
   { href: "/admin/avisos", label: "Avisos" },
   { href: "/admin/telao", label: "Telão" },
   { href: "/admin/cartaz", label: "Cartaz QR" },

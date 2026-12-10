@@ -15,13 +15,16 @@ import { Mascot } from "@/components/mascot";
 import { fireConfetti, vibrate } from "@/components/confetti";
 
 type Person = { id: string; name: string; avatar: string; color: string };
-type Stage = "intro" | "stories" | "who" | "extras" | "all";
+type Stage = "intro" | "stories" | "who" | "extras" | "teacher" | "all";
 
 const SEEN_KEY = "afeto:revelacao-vista";
 
 export function RevealExperience({ giver, received, sent }: { giver: Person | null; received: LetterRow[]; sent: LetterRow[] }) {
   const dailies = received.filter((l) => l.kind === "daily" && l.sender.id === giver?.id);
-  const extras = received.filter((l) => !(l.kind === "daily" && l.sender.id === giver?.id));
+  const extras = received.filter((l) => l.kind !== "teacher" && !(l.kind === "daily" && l.sender.id === giver?.id));
+  // a cartinha do professor fecha a revelação
+  const fromTeacher = received.filter((l) => l.kind === "teacher");
+  const afterExtras: Stage = fromTeacher.length ? "teacher" : "all";
   const [stage, setStage] = useState<Stage>("intro");
   const [idx, setIdx] = useState(0);
   const [reactions, setReactions] = useState<Record<string, string | null>>(() => Object.fromEntries(received.map((l) => [l.id, l.reaction])));
@@ -112,7 +115,7 @@ export function RevealExperience({ giver, received, sent }: { giver: Person | nu
           try {
             localStorage.setItem(SEEN_KEY, "1");
           } catch {}
-          setStage(extras.length ? "extras" : "all");
+          setStage(extras.length ? "extras" : afterExtras);
         }}
       />
     );
@@ -125,6 +128,29 @@ export function RevealExperience({ giver, received, sent }: { giver: Person | nu
         <p className="mt-1 text-center text-[16px] text-ameixa-2">{extras.every((l) => l.kind === "extra") ? "Cartinhas Coringa que você recebeu:" : "Outras cartinhas que você recebeu:"}</p>
         <div className="mt-5 space-y-5">
           {extras.map((l) => (
+            <div key={l.id}>
+              <LetterView letter={l} from={l.sender} />
+              <Reactions id={l.id} value={reactions[l.id]} onChange={(e) => setReactions((r) => ({ ...r, [l.id]: e }))} />
+            </div>
+          ))}
+        </div>
+        <Button variant="coral" size="lg" className="mt-8 w-full" onClick={() => setStage(afterExtras)}>
+          {fromTeacher.length ? "Tem mais uma! 💛" : "Ver tudo junto"}
+        </Button>
+      </main>
+    );
+  }
+
+  if (stage === "teacher") {
+    return (
+      <main className="mx-auto min-h-dvh max-w-md px-4 pb-10 pt-safe">
+        <div className="flex flex-col items-center pt-6 text-center">
+          <Mascot mood="excited" size={90} />
+          <h1 className="mt-2 font-display text-[28px] font-extrabold leading-tight">E pra fechar, uma cartinha especial 💛</h1>
+          <p className="mt-1 text-[16px] text-ameixa-2">Quem escreveu foi {fromTeacher[0].sender.name}.</p>
+        </div>
+        <div className="mt-5 space-y-5">
+          {fromTeacher.map((l) => (
             <div key={l.id}>
               <LetterView letter={l} from={l.sender} />
               <Reactions id={l.id} value={reactions[l.id]} onChange={(e) => setReactions((r) => ({ ...r, [l.id]: e }))} />
@@ -271,7 +297,7 @@ function AllLetters({
         {list.map((l) => (
           <div key={l.id}>
             <p className="mb-2 text-[13px] font-extrabold uppercase tracking-wide text-ameixa-2">
-              {l.kind === "extra" ? "Cartinha Coringa" : l.day ? dayLabel(l.day) : ""}
+              {l.kind === "extra" ? "Cartinha Coringa" : l.kind === "teacher" ? "Cartinha especial 💛" : l.day ? dayLabel(l.day) : ""}
               {tab === "enviadas" && <> · para {l.recipient.name}</>}
             </p>
             <LetterView letter={l} from={tab === "recebidas" ? l.sender : null} giftInteractive={false} />

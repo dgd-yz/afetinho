@@ -129,7 +129,8 @@ export const messages = pgTable(
     gameId: uuid("game_id")
       .notNull()
       .references(() => games.id, { onDelete: "cascade" }),
-    kind: text("kind", { enum: ["daily", "extra"] }).notNull(),
+    // "teacher": cartinha do professor para um aluno (uma por aluno). A coluna é texto puro: não precisa de migração.
+    kind: text("kind", { enum: ["daily", "extra", "teacher"] }).notNull(),
     senderId: uuid("sender_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),

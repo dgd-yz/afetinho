@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { and, count, eq } from "drizzle-orm";
+import { and, count, eq, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { activeStudents, allStreaks, getGame, getOffDays, phaseOf } from "@/lib/game";
 import { buildDays, dayState, type DayState } from "@/lib/rules";
@@ -34,7 +34,8 @@ export default async function AdminHome() {
     db
       .select({ id: schema.messages.recipientId, n: count() })
       .from(schema.messages)
-      .where(and(eq(schema.messages.gameId, game.id), eq(schema.messages.hidden, false)))
+      // só cartinhas dos colegas: as do professor não entram nos números da turma
+      .where(and(eq(schema.messages.gameId, game.id), eq(schema.messages.hidden, false), ne(schema.messages.kind, "teacher")))
       .groupBy(schema.messages.recipientId),
     db
       .select({ id: schema.messages.senderId, n: count() })

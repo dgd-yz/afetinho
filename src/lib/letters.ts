@@ -3,7 +3,7 @@ import { db, schema } from "./db";
 import type { AttachmentView, LetterData } from "@/components/letter-view";
 
 export type LetterRow = LetterData & {
-  kind: "daily" | "extra";
+  kind: "daily" | "extra" | "teacher";
   day: string | null;
   createdAt: string;
   reaction: string | null;
