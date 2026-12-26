@@ -6,7 +6,7 @@ import { PrintButton } from "./print-button";
 export const metadata: Metadata = { title: "Painel · Cartaz QR" };
 
 export default async function CartazPage() {
-  const url = (process.env.APP_URL || "https://cartinha.example.com").replace(/\/$/, "");
+  const url = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
   const svg = await QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#3b1f3a", light: "#ffffff" } });
   const host = url.replace(/^https?:\/\//, "");
 

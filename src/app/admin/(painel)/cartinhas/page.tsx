@@ -3,7 +3,7 @@ import { eq, or } from "drizzle-orm";
 import { schema } from "@/lib/db";
 import { activeStudents, getGame } from "@/lib/game";
 import { loadLetters } from "@/lib/letters";
-import { dayLabel } from "@/lib/time";
+import { dayLabel, TZ } from "@/lib/time";
 import { setHidden } from "@/app/actions/admin";
 import { LetterView } from "@/components/letter-view";
 import { Card } from "@/components/ui";
@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Painel · Cartinhas" };
 const sel = "rounded-xl border-2 border-borda bg-white px-3 py-2 text-[15px] font-semibold";
 
 function hora(iso: string) {
-  return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Fortaleza", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  return new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 }
 
 export default async function CartinhasPage({ searchParams }: PageProps<"/admin/cartinhas">) {

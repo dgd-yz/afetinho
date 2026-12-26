@@ -1,4 +1,4 @@
-// Datas sempre no fuso da turma (UTC−3, sem horário de verão).
+// Datas sempre no fuso da turma: troque a constante TZ abaixo se a sua escola usa outro (padrão: UTC−3, sem horário de verão).
 // "Dia" é representado como string ISO "YYYY-MM-DD".
 
 export const TZ = "America/Fortaleza";

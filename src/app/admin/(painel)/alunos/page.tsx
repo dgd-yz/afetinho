@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { checkCpf, importStudents, resetPassword, setStudentActive, updateStudent } from "@/app/actions/admin";
+import { TZ } from "@/lib/time";
 import { Avatar, Card } from "@/components/ui";
 import { ActionForm } from "../action-form";
 
@@ -11,7 +12,7 @@ const input = "mt-1 block w-full rounded-xl border-2 border-borda bg-white px-3 
 
 function when(d: Date | null) {
   if (!d) return "nunca";
-  return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Fortaleza", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(d);
+  return new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(d);
 }
 
 export default async function AlunosPage() {

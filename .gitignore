@@ -45,3 +45,6 @@ next-env.d.ts
 /storage/
 /dados/
 .ui-check/
+
+# ferramentas locais do editor
+/.claude/
