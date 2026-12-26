@@ -62,7 +62,8 @@ The app handles data about children and teenagers. Agree on its use with the sch
 - **CPF sign-in**: students sign in with their CPF, which is also their first password. Anyone who knows a classmate's CPF could sign in as them, so encourage students to change the password under *Perfil* (Profile). Login attempts are limited.
 - **The CPF is never stored in plain text**: the database keeps a keyed hash (HMAC) and a masked version.
 - **You can read every letter** in the panel. Tell your students.
-- **Photos** are reprocessed and their GPS location is removed. Attachments open only for the teacher and, after the reveal, for the author and the recipient.
+- **GPS location** is removed from photos, videos and audio. For videos and audio, the server needs `ffmpeg`, which is already in the Docker image.
+- **Attachments** open only for the teacher and, after the reveal, for the author and the recipient.
 - **Never** commit the student list or the `.env.local` file. The `dados/` and `storage/` folders are already ignored.
 - When the game is over, delete the letters under **Brincadeira → Zona de cuidado**.
 
@@ -102,7 +103,7 @@ npx tsx --env-file=.env.local scripts/dev-seed.ts --reset
 
 Other commands: `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`.
 
-Without `ffmpeg` installed, videos and audio stay in their original format. The Docker image already includes `ffmpeg`.
+Without `ffmpeg` installed, videos and audio stay in their original format, including any location the phone recorded. The Docker image already includes `ffmpeg`.
 
 **Different time zone?** The default is UTC−3. Change the `TZ` constant in `src/lib/time.ts`.
 

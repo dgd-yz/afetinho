@@ -1,6 +1,7 @@
 // Converte vídeos e áudios em segundo plano com ffmpeg:
 // vídeo → MP4 H.264 (toca em Android e iPhone) + miniatura; áudio → M4A (AAC).
-// Sem ffmpeg (ex.: no Windows em desenvolvimento), mantém o arquivo original.
+// A conversão também remove a localização e os outros metadados.
+// Sem ffmpeg (ex.: no Windows em desenvolvimento), mantém o arquivo original, com tudo o que veio nele.
 import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import { asc, eq } from "drizzle-orm";
@@ -30,6 +31,9 @@ function run(cmd: string, args: string[], timeoutMs = 10 * 60_000): Promise<{ co
     });
   });
 }
+
+// O celular grava a localização (GPS) dentro do arquivo, e o ffmpeg copia isso se ninguém mandar parar.
+const NO_METADATA = ["-map_metadata", "-1", "-map_chapters", "-1", "-dn"];
 
 function parseDuration(stderr: string): number | null {
   const m = stderr.match(/Duration: (\d+):(\d+):(\d+)/);
@@ -71,7 +75,7 @@ async function processOne(a: typeof schema.attachments.$inferSelect) {
       "-y", "-i", input, "-t", "62",
       "-vf", "scale=w='if(gte(iw,ih),min(1280,iw),-2)':h='if(gte(iw,ih),-2,min(1280,ih))'",
       "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p",
-      "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+      "-c:a", "aac", "-b:a", "96k", ...NO_METADATA, "-movflags", "+faststart",
       storagePath(outRel),
     ]);
     if (r.missing) return set({ status: "ready" });
@@ -94,7 +98,7 @@ async function processOne(a: typeof schema.attachments.$inferSelect) {
 
   if (a.kind === "audio") {
     const outRel = `media/${a.id}.m4a`;
-    const r = await run("ffmpeg", ["-y", "-i", input, "-t", "62", "-vn", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", storagePath(outRel)]);
+    const r = await run("ffmpeg", ["-y", "-i", input, "-t", "62", "-vn", "-c:a", "aac", "-b:a", "96k", ...NO_METADATA, "-movflags", "+faststart", storagePath(outRel)]);
     if (r.missing) return set({ status: "ready" });
     if (r.code !== 0) {
       console.error("[mídia] áudio falhou", a.id, r.stderr);

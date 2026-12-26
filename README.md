@@ -56,7 +56,8 @@ O app lida com dados de crianças e adolescentes. Combine com a escola e com as 
 - **Login por CPF**: o aluno entra com o CPF e, no primeiro acesso, a senha também é o CPF. Quem souber o CPF de um colega consegue entrar como ele, então incentive a troca de senha no Perfil. Há limite de tentativas de login.
 - **O CPF não é salvo em texto puro**: o banco guarda um código embaralhado (HMAC) e uma versão mascarada.
 - **Você consegue ler todas as cartinhas** no painel. Avise os alunos.
-- **Fotos** são reprocessadas, e a localização (GPS) é removida. Anexos só abrem para o professor e, depois da revelação, para quem escreveu e quem recebeu.
+- **A localização (GPS)** é removida das fotos, dos vídeos e dos áudios. Para vídeos e áudios, o servidor precisa ter o `ffmpeg`, que já vem na imagem Docker.
+- **Anexos** só abrem para o professor e, depois da revelação, para quem escreveu e quem recebeu.
 - **Nunca** coloque a lista de alunos nem o arquivo `.env.local` no Git. As pastas `dados/` e `storage/` já são ignoradas.
 - Quando a brincadeira acabar, apague as cartinhas em **Brincadeira → Zona de cuidado**.
 
@@ -96,7 +97,7 @@ npx tsx --env-file=.env.local scripts/dev-seed.ts --reset
 
 Outros comandos: `npm test`, `npm run typecheck`, `npm run lint` e `npm run build`.
 
-Sem o `ffmpeg` instalado, vídeos e áudios ficam no formato original. A imagem Docker já traz o `ffmpeg`.
+Sem o `ffmpeg` instalado, vídeos e áudios ficam no formato original, inclusive com a localização que o celular gravou. A imagem Docker já traz o `ffmpeg`.
 
 **Outro fuso horário?** O padrão é UTC−3. Troque a constante `TZ` em `src/lib/time.ts`.
 
