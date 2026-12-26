@@ -67,13 +67,15 @@ O app lida com dados de crianças e adolescentes. Combine com a escola e com as 
 Você precisa de [Node.js 22](https://nodejs.org) e [PostgreSQL](https://www.postgresql.org) (testado na versão 16), com um banco vazio criado.
 
 ```bash
+git clone https://github.com/dgd-yz/afetinho.git
+cd afetinho
 npm install
 cp .env.example .env.local
 npx web-push generate-vapid-keys
 npm run dev
 ```
 
-Preencha o `.env.local` antes do último comando, usando as chaves que o terceiro gerou. O app abre em `http://localhost:3000`, e as tabelas são criadas sozinhas na primeira vez.
+Preencha o `.env.local` antes do `npm run dev`, usando as chaves geradas pelo `web-push`. O app abre em `http://localhost:3000`, e as tabelas são criadas sozinhas na primeira vez.
 
 Para experimentar com uma turma de mentira (6 alunos inventados, com o jogo já começado), deixe o app aberto e rode em outro terminal:
 
@@ -207,6 +209,10 @@ sudo tar czf arquivos.tgz -C /var/lib/dokku/data/storage amigo-do-afeto
 Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · PostgreSQL com Drizzle · Web Push · ffmpeg · Docker
 
 As regras do jogo (sorteio, ofensiva, dias) ficam em `src/lib/rules.ts`, com testes em `src/lib/rules.test.ts`. Textos, figurinhas, presentinhos e desafios ficam em `src/lib/content.ts`.
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, modificar e distribuir o app, inclusive na sua escola, desde que mantenha o aviso de copyright e a licença.
 
 ## Créditos
 
